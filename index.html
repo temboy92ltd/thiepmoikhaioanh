@@ -193,5 +193,19 @@ for (const d of document.querySelectorAll(".long")) d.innerHTML = `<svg viewBox=
   }
 }
 </script>
+<audio id="nhac" src="nhac.mp3" loop preload="auto"></audio>
+<button id="nut" type="button" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;border:2px solid #fff3c4;border-radius:99px;padding:10px 16px;background:#ffd15c;color:#3a0a0e;font:600 .9rem Lora,Georgia,serif;cursor:pointer">♪ Bật nhạc</button>
+<script>
+// Nhạc nền: phát khi khách chạm lần đầu, nút để bật/tắt
+{
+  const hien = () => nut.textContent = nhac.paused ? "♪ Bật nhạc" : "♪ Tắt nhạc";
+  const phat = () => nhac.play().catch(() => {});
+  nhac.onplay = nhac.onpause = hien;
+  const dau = e => { removeEventListener("click", dau, true); if (e.target !== nut) phat(); };
+  addEventListener("click", dau, true);
+  nut.onclick = () => nhac.paused ? phat() : nhac.pause();
+  phat();
+}
+</script>
 </body>
 </html>
